@@ -4,13 +4,13 @@ import com.fastandfurious.reindeer.BookingStatus;
 
 import java.time.LocalDate;
 
-public record BookingDetails(String bookingNumber,
-                             String firstName,
-                             String lastName,
-                             LocalDate date,
-                             BookingStatus bookingStatus,
-                             String from,
-                             String to,
-                             String bookingClass) {
-    
+public class BookingDetails {
+    private String bookingNumber;
+    private String firstName;
+    private String lastName;
+    private LocalDate date;
+    private BookingStatus bookingStatus;
+    private String from;
+    private String to;
+    private String bookingClass;
 }
