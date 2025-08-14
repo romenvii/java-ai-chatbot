@@ -1,12 +1,12 @@
 import {useEffect, useState} from "react";
-import {AssistantService, BookingService} from "../generated/endpoints";
-import BookingDetails from "../generated/BookingDetails";
+import {AssistantService, BookingService} from "Frontend/generated/endpoints";
+import BookingDetails from "Frontend/generated/com/fastandfurious/reindeer/service/BookingDetails";
 import {GridColumn} from "@vaadin/react-components/GridColumn";
 import {Grid} from "@vaadin/react-components/Grid";
 import {MessageInput} from "@vaadin/react-components/MessageInput";
 import {nanoid} from "nanoid";
 import {SplitLayout} from "@vaadin/react-components/SplitLayout";
-import Message, {MessageItem} from "../components/Message";
+import Message, {MessageItem} from "Frontend/components/Message";
 import MessageList from "../components/MessageList";
 
 export default function Index() {
@@ -56,6 +56,28 @@ export default function Index() {
     }
 
     return (
-      <SplitLayout
-    )
+      <SplitLayout className="h-full">
+        <div className="flex flex-col gap-m p-m box-border h-full" style={{width: '30%'}}>
+          <h3>Reindeer Support</h3>
+          <MessageList messages={messages} className="flex-grow overflow-scroll"/>
+          <MessageInput onSubmit={e =>sendMessage(e.detail.value)} className="px-0"/>
+        </div>
+
+        <div className="flex flex-col gap-m p-m box-border" style={{width: '70%'}}>
+          <h3>Booking Database</h3>
+          <Grid items={bookings} className="flex-shrink-0">
+            <GridColumn path="bookingNumber" autoWidth header="#"/>
+            <GridColumn path="firstName" autoWidth/>
+            <GridColumn path="lastName" autoWidth/>
+            <GridColumn path="date" autoWidth/>
+            <GridColumn path="from" autoWidth/>
+            <GridColumn path="to" autoWidth/>
+            <GridColumn path="bookingSatus" autoWidth header="Status">
+              {({item}) => item.bookingStatus === "CONFIRMED" ? "✅" : "❌"}
+            </GridColumn>
+            <GridColumn path="bookingClass" autoWidth/>
+          </Grid>
+        </div>
+      </SplitLayout>
+    );
 }

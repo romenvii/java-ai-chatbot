@@ -1,6 +1,6 @@
 package com.fastandfurious.reindeer.service;
 
-import com.fastandfurious.reindeer.BookingStatus;
+import com.fastandfurious.reindeer.data.BookingStatus;
 
 import java.time.LocalDate;
 
