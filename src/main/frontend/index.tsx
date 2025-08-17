@@ -7,7 +7,7 @@ import {MessageInput} from "@vaadin/react-components/MessageInput";
 import {nanoid} from "nanoid";
 import {SplitLayout} from "@vaadin/react-components/SplitLayout";
 import Message, {MessageItem} from "Frontend/components/Message";
-import MessageList from "../components/MessageList";
+import MessageList from "Frontend/components/MessageList";
 
 export default function Index() {
   const [chatId, setChatId] = useState(nanoid());
