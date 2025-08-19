@@ -19,6 +19,7 @@ export default function Index() {
   }]);
 
   useEffect(() => {
+    // Updates bookings when the full response is received
     if (!working) {
       BookingService.getBookings().then(setBookings);
     }

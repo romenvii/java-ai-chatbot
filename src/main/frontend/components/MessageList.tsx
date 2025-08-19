@@ -24,5 +24,5 @@ export default function MessageList({ messages, className}: MessageListProps) {
             ))}
             <div ref={endOfMessagesRef}/>
         </div>
-    )
+    );
 }

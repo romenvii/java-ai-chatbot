@@ -1,7 +1,7 @@
 package com.fastandfurious.reindeer.client;
 
 import com.fastandfurious.reindeer.service.BookingDetails;
-import com.fastandfurious.FlightService;
+import com.fastandfurious.reindeer.service.FlightService;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.hilla.BrowserCallable;
 
