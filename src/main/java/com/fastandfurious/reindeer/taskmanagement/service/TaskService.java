@@ -6,7 +6,6 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.hilla.BrowserCallable;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
@@ -14,9 +13,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 @BrowserCallable
-// Until https://github.com/vaadin/hilla/issues/3271 is fixed, @PreAuthorize needs to be combined with @AnonymousAllowed
 @AnonymousAllowed
-@PreAuthorize("isAuthenticated()")
+// Removed @PreAuthorize to allow anonymous access
 public class TaskService {
 
     private final TaskRepository taskRepository;

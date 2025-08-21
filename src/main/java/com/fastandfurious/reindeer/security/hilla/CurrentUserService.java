@@ -3,8 +3,8 @@ package com.fastandfurious.reindeer.security.hilla;
 import com.fastandfurious.reindeer.security.AppUserInfo;
 import com.fastandfurious.reindeer.security.AppUserPrincipal;
 import com.fastandfurious.reindeer.security.CurrentUser;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.hilla.BrowserCallable;
-import jakarta.annotation.security.PermitAll;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
@@ -23,7 +23,7 @@ import java.util.Collection;
  * </p>
  */
 @BrowserCallable
-@PermitAll
+@AnonymousAllowed
 class CurrentUserService {
 
     private final CurrentUser currentUser;
@@ -72,19 +72,20 @@ class CurrentUserService {
      * <p>
      * This method extracts user data from the current security context and returns it in a format suitable for frontend
      * consumption. All sensitive information is excluded, and only data that is safe to expose to the client is
-     * included.
+     * included. Returns null for anonymous users.
      *
-     * @return a {@link UserInfo} record containing the current user's information
-     * @throws AuthenticationCredentialsNotFoundException
-     *             if there is no authenticated user, or the authenticated principal doesn't implement
-     *             {@link AppUserPrincipal}
+     * @return a {@link UserInfo} record containing the current user's information, or null if anonymous
      */
-    public @NonNull UserInfo getUserInfo() {
-        var principal = currentUser.requirePrincipal();
-        var user = principal.getAppUser();
-        var authorities = principal.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
-        return new UserInfo(user.getUserId().toString(), user.getPreferredUsername(), user.getFullName(),
-                user.getProfileUrl(), user.getPictureUrl(), user.getEmail(), user.getZoneId().toString(),
-                user.getLocale().toString(), authorities);
+    public @Nullable UserInfo getUserInfo() {
+        try {
+            var principal = currentUser.requirePrincipal();
+            var user = principal.getAppUser();
+            var authorities = principal.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
+            return new UserInfo(user.getUserId().toString(), user.getPreferredUsername(), user.getFullName(),
+                    user.getProfileUrl(), user.getPictureUrl(), user.getEmail(), user.getZoneId().toString(),
+                    user.getLocale().toString(), authorities);
+        } catch (AuthenticationCredentialsNotFoundException e) {
+            return null; // Return null for anonymous users
+        }
     }
 }
