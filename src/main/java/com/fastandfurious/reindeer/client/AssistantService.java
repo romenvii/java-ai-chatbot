@@ -2,8 +2,10 @@ package com.fastandfurious.reindeer.client;
 
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.hilla.BrowserCallable;
-// import com.fastandfurious.reindeer.langchain4j.LangChain4jAssistant;
+
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Sinks;
+
 import java.time.*;
 import com.fastandfurious.reindeer.service.Assistant;
 
@@ -18,8 +20,15 @@ public class AssistantService {
     }
 
     public Flux<String> chat(String chatId, String userMessage) {
-        return Flux.fromArray(new String[]{"Hello there. My brain is not yet hooked up. Sorry about that."})
-        .map(word -> word + " ").delayElements(Duration.ofMillis(100));
+        Sinks.Many<String> sink = Sinks.many().unicast().onBackpressureBuffer();
+
+        assistant.chat(chatId, userMessage)
+                 .onNext(sink::tryEmitNext)
+                 .onComplete(e -> sink.tryEmitComplete())
+                 .onError(sink::tryEmitError)
+                 .start();
+
+        return sink.asFlux();
     }
     
 }

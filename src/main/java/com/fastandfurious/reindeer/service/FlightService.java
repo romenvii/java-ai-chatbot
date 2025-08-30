@@ -19,8 +19,8 @@ public class FlightService {
     }
 
     private void initDemoData() {
-        List<String> firstNames = List.of("Romen", "Anaila", "Marcus", "Eudi", "Clark");
-        List<String> lastNames = List.of("Perez", "Cooks", "Allen", "Ayala", "Kent");
+        List<String> firstNames = List.of("Romen", "Jane", "Mary", "Jacob", "Emily");
+        List<String> lastNames = List.of("Perez", "Doe", "Allen", "Ayala", "Kent");
         List<String> airportCodes = List.of("LAX", "SFO", "JFK", "LHR", "CDG", "ARN", "HEL", "TXL", "MUC", "FRA", "MAD", "SJC");
         Random random =  new Random();
 
